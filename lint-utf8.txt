@@ -1,0 +1,68 @@
+﻿
+> haven-estate@0.1.0 lint
+> eslint
+
+
+C:\Real estate\src\app\(dashboard)\dashboard\buyer\page.tsx
+  30:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\(marketing)\agents\[slug]\page.tsx
+  11:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  71:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\(marketing)\destinations\[slug]\page.tsx
+   2:10  warning  'notFound' is defined but never used              @typescript-eslint/no-unused-vars
+  15:9   warning  'validCities' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\app\(marketing)\insights\[slug]\page.tsx
+   9:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\(marketing)\properties\[slug]\error.tsx
+  5:41  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\app\(marketing)\properties\[slug]\page.tsx
+   66:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  210:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\features\dashboard\admin-analytics.tsx
+  6:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\features\dashboard\buyer-analytics.tsx
+   6:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\features\dashboard\seller-analytics.tsx
+  6:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\features\properties\components\compare-floating-bar.tsx
+  6:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\features\properties\components\image-lightbox.tsx
+  5:40  warning  'ImageIcon' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\features\properties\components\property-card.tsx
+  5:10  warning  'Maximize' is defined but never used      @typescript-eslint/no-unused-vars
+  5:20  warning  'MapPin' is defined but never used        @typescript-eslint/no-unused-vars
+  5:35  warning  'ChevronRight' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\features\properties\components\recently-viewed-carousel.tsx
+  20:18  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\features\properties\components\recently-viewed-tracker.tsx
+  28:17  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\hooks\use-compare.ts
+  15:15  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+  39:13  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\lib\supabase\middleware.ts
+  39:12  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\tests\navigation.spec.ts
+  16:9  error  'pageErrors' is never reassigned. Use 'const' instead  prefer-const
+
+Γ£û 26 problems (13 errors, 13 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

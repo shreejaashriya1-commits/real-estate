@@ -1,0 +1,76 @@
+
+> haven-estate@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.20
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (106kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (253kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+ ⚠ Compiled with warnings in 1219ms
+
+./node_modules/@supabase/supabase-js/dist/index.mjs
+A Node.js API is used (process.version at line: 27) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/@supabase/supabase-js/dist/index.mjs
+./node_modules/@supabase/ssr/dist/module/createServerClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+./src/lib/supabase/middleware.ts
+
+ ✓ Compiled successfully in 14.9s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/28) ...
+   Generating static pages (7/28) 
+   Generating static pages (14/28) 
+   Generating static pages (21/28) 
+ ✓ Generating static pages (28/28)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                    52.1 kB         164 kB
+├ ○ /_not-found                            177 B         103 kB
+├ ○ /about                                 177 B         103 kB
+├ ○ /agents                                177 B         103 kB
+├ ƒ /agents/[slug]                         177 B         103 kB
+├ ƒ /api/auth/callback                     177 B         103 kB
+├ ƒ /api/count                             177 B         103 kB
+├ ƒ /api/health                            177 B         103 kB
+├ ƒ /api/seed                              177 B         103 kB
+├ ○ /contact                               177 B         103 kB
+├ ○ /dashboard                             177 B         103 kB
+├ ƒ /dashboard/admin                       177 B         103 kB
+├ ○ /dashboard/buyer                       818 B         107 kB
+├ ○ /dashboard/seller                      194 B         112 kB
+├ ○ /destinations                          194 B         112 kB
+├ ○ /favorites                             177 B         103 kB
+├ ○ /forgot-password                       143 B         215 kB
+├ ○ /inquiries                             177 B         103 kB
+├ ○ /list-property                         503 B         112 kB
+├ ○ /login                                 142 B         215 kB
+├ ƒ /properties                            194 B         112 kB
+├ ƒ /properties/[slug]                   1.83 kB         175 kB
+├ ○ /register                              143 B         215 kB
+├ ○ /reset-password                        143 B         215 kB
+├ ○ /robots.txt                            177 B         103 kB
+├ ƒ /search                                194 B         112 kB
+├ ○ /settings                              177 B         103 kB
+└ ○ /sitemap.xml                           177 B         103 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-d90f22433f14e976.js      46.2 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)             2 kB
+
+
+ƒ Middleware                             91.4 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

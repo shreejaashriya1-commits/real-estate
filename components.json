@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {},
+  "theme": {
+    "colors": {
+      "brand": {
+        "primary": "#818263",
+        "secondary": "#C2C395",
+        "blush": "#DDBAAE",
+        "peach": "#EFD7CF",
+        "oat": "#DCD4C1",
+        "cream": "#F6EAD4",
+        "background": "#FFFAF2"
+      }
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "sans": "Inter"
+    }
+  }
+}

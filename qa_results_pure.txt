@@ -1,0 +1,299 @@
+QA REPORT:
+Broken Links: [
+  {
+    "url": "http://localhost:3002",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/destinations",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/about",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/contact",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/login",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/register",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/search",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/list-property",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/careers",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?type=buy",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?type=rent",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/partnerships",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/privacy",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/terms",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties/the-aurora-residence",
+    "status": 200,
+    "issue": "Data Missing"
+  },
+  {
+    "url": "http://localhost:3002/properties/cedar-point-estate",
+    "status": 200,
+    "issue": "Data Missing"
+  },
+  {
+    "url": "http://localhost:3002/properties/marina-horizon-villa",
+    "status": 200,
+    "issue": "Data Missing"
+  },
+  {
+    "url": "http://localhost:3002/agents/elena-rostova",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/marcus-sterling",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/diana-chen",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/insights",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties/sapphire-estate",
+    "status": 200,
+    "issue": "Data Missing"
+  },
+  {
+    "url": "http://localhost:3002/properties/oceanfront-villa",
+    "status": 200,
+    "issue": "Data Missing"
+  },
+  {
+    "url": "http://localhost:3002/properties/aurora-penthouse",
+    "status": 200,
+    "issue": "Data Missing"
+  },
+  {
+    "url": "http://localhost:3002/agents/ted-haag",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/blake-trantow",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/mr.-dave kling",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/priscilla-homenick",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/merritt-hoppe",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/veronica-zulauf",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/lorenzo-hackett",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/ruben-hartmann",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/colt-farrell",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/virgie-little",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/brendan-feest",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/jim-pacocha",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/alfredo-hauck",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/nyah-leuschke",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/darrel-lebsack",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/eula-turner",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/ludwig-satterfield",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/marcella-hahn",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/conrad-stroman v",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/wilbur-paucek",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/bradley-runolfsdottir",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/trinity-parker",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/darnell-d&#x27;amore",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/agents/odessa-hudson dvm",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?location=Beverly Hills",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?location=Monaco",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?location=Aspen",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?location=Miami",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?location=Dubai",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/properties?location=Paris",
+    "status": 200,
+    "issue": "404 Page"
+  },
+  {
+    "url": "http://localhost:3002/forgot-password",
+    "status": 200,
+    "issue": "404 Page"
+  }
+]
+Broken Images: [
+  {
+    "src": "https://images.unsplash.com/photo-1589156191108-c7ea21d424d8?auto=format&fit=crop&w=400&q=80",
+    "status": 404
+  }
+]

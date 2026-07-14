@@ -1,0 +1,126 @@
+﻿
+Running 6 tests using 1 worker
+
+  Γ£ÿ  1 tests\e2e.spec.ts:5:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Homepage initializes luxury layout without hydration exceptions (104ms)
+  Γ£ÿ  2 tests\e2e.spec.ts:18:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Properties Explorer parses dynamic search parameters and grid injection (105ms)
+  Γ£ÿ  3 tests\e2e.spec.ts:30:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Agents Directory handles programmatic GSAP layout (99ms)
+  Γ£ÿ  4 tests\e2e.spec.ts:37:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Destinations Hub provides programmatic SEO linkages (101ms)
+  Γ£ÿ  5 tests\e2e.spec.ts:49:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Insights Magazine presents editorial layouts (115ms)
+  Γ£ÿ  6 tests\e2e.spec.ts:54:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Authentication Guard prohibits unauthorized dashboard access (93ms)
+
+
+  1) tests\e2e.spec.ts:5:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Homepage initializes luxury layout without hydration exceptions 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+      - navigating to "/", waiting until "load"
+
+
+       5 |   test('Homepage initializes luxury layout without hydration exceptions', async ({ page }) => {
+       6 |     // Navigate to root
+    >  7 |     await page.goto('/');
+         |                ^
+       8 |     
+       9 |     // Validate Hero & GSAP integrations exist
+      10 |     const heroTitle = await page.locator('h1').first();
+        at C:\Real estate\tests\e2e.spec.ts:7:16
+
+    Error Context: test-results\tests-e2e-Haven-Estate-V3--91cce-ithout-hydration-exceptions\error-context.md
+
+  2) tests\e2e.spec.ts:18:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Properties Explorer parses dynamic search parameters and grid injection 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+      - navigating to "/properties?beds=3&type=villa", waiting until "load"
+
+
+      17 |
+      18 |   test('Properties Explorer parses dynamic search parameters and grid injection', async ({ page }) => {
+    > 19 |     await page.goto('/properties?beds=3&type=villa');
+         |                ^
+      20 |     
+      21 |     // Check filter propagation
+      22 |     const bedSelect = await page.locator('select').nth(0);
+        at C:\Real estate\tests\e2e.spec.ts:19:16
+
+    Error Context: test-results\tests-e2e-Haven-Estate-V3--12a4c-rameters-and-grid-injection\error-context.md
+
+  3) tests\e2e.spec.ts:30:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Agents Directory handles programmatic GSAP layout 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+      - navigating to "/agents", waiting until "load"
+
+
+      29 |
+      30 |   test('Agents Directory handles programmatic GSAP layout', async ({ page }) => {
+    > 31 |     await page.goto('/agents');
+         |                ^
+      32 |     await expect(page).toHaveTitle(/Haven Estate/);
+      33 |     const agentCards = await page.locator('h2').count();
+      34 |     expect(agentCards).toBeGreaterThan(0);
+        at C:\Real estate\tests\e2e.spec.ts:31:16
+
+    Error Context: test-results\tests-e2e-Haven-Estate-V3--be0e2-es-programmatic-GSAP-layout\error-context.md
+
+  4) tests\e2e.spec.ts:37:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Destinations Hub provides programmatic SEO linkages 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+      - navigating to "/destinations", waiting until "load"
+
+
+      36 |
+      37 |   test('Destinations Hub provides programmatic SEO linkages', async ({ page }) => {
+    > 38 |     await page.goto('/destinations');
+         |                ^
+      39 |     await expect(page).toHaveTitle(/Haven Estate/);
+      40 |     
+      41 |     // Click through to first dynamic route
+        at C:\Real estate\tests\e2e.spec.ts:38:16
+
+    Error Context: test-results\tests-e2e-Haven-Estate-V3--310a8-s-programmatic-SEO-linkages\error-context.md
+
+  5) tests\e2e.spec.ts:49:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Insights Magazine presents editorial layouts 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+      - navigating to "/insights", waiting until "load"
+
+
+      48 |
+      49 |   test('Insights Magazine presents editorial layouts', async ({ page }) => {
+    > 50 |     await page.goto('/insights');
+         |                ^
+      51 |     await expect(page.locator('h1').first()).toContainText('Market Insights');
+      52 |   });
+      53 |
+        at C:\Real estate\tests\e2e.spec.ts:50:16
+
+    Error Context: test-results\tests-e2e-Haven-Estate-V3--6e5ad--presents-editorial-layouts\error-context.md
+
+  6) tests\e2e.spec.ts:54:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Authentication Guard prohibits unauthorized dashboard access 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+      - navigating to "/dashboard/buyer", waiting until "load"
+
+
+      53 |
+      54 |   test('Authentication Guard prohibits unauthorized dashboard access', async ({ page }) => {
+    > 55 |     await page.goto('/dashboard/buyer');
+         |                ^
+      56 |     
+      57 |     // Middleware should 307 redirect unauthenticated network traffic to /login
+      58 |     await expect(page).toHaveURL(/.*\/login.*/);
+        at C:\Real estate\tests\e2e.spec.ts:55:16
+
+    Error Context: test-results\tests-e2e-Haven-Estate-V3--699c4-authorized-dashboard-access\error-context.md
+
+  6 failed
+    tests\e2e.spec.ts:5:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Homepage initializes luxury layout without hydration exceptions 
+    tests\e2e.spec.ts:18:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Properties Explorer parses dynamic search parameters and grid injection 
+    tests\e2e.spec.ts:30:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Agents Directory handles programmatic GSAP layout 
+    tests\e2e.spec.ts:37:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Destinations Hub provides programmatic SEO linkages 
+    tests\e2e.spec.ts:49:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Insights Magazine presents editorial layouts 
+    tests\e2e.spec.ts:54:7 ΓÇ║ Haven Estate V3 Ecosystem Integrity ΓÇ║ Authentication Guard prohibits unauthorized dashboard access 

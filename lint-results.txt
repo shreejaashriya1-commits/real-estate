@@ -1,0 +1,99 @@
+
+> haven-estate@0.1.0 lint
+> eslint
+
+
+C:\Real estate\capture.js
+  1:19  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Real estate\qa_crawler.js
+   1:14  error    A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+   2:15  error    A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+   3:12  error    A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  23:29  warning  'baseUrl' is defined but never used      @typescript-eslint/no-unused-vars
+  79:13  warning  'e' is defined but never used            @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\app\(dashboard)\dashboard\admin\page.tsx
+    4:21   warning  'TrendingUp' is defined but never used             @typescript-eslint/no-unused-vars
+   17:167  error    Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+   18:17   warning  'dbProperties' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   18:182  error    Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  138:99   error    Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  159:99   error    Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\(dashboard)\dashboard\buyer\page.tsx
+  4:3   warning  'Building2' is defined but never used  @typescript-eslint/no-unused-vars
+  4:14  warning  'Compass' is defined but never used    @typescript-eslint/no-unused-vars
+  4:68  warning  'Clock' is defined but never used      @typescript-eslint/no-unused-vars
+  5:45  warning  'Activity' is defined but never used   @typescript-eslint/no-unused-vars
+  5:60  warning  'Play' is defined but never used       @typescript-eslint/no-unused-vars
+  5:72  warning  'Map' is defined but never used        @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\app\(dashboard)\dashboard\seller\page.tsx
+    4:32   warning  'MapPin' is defined but never used        @typescript-eslint/no-unused-vars
+    4:40   warning  'Bed' is defined but never used           @typescript-eslint/no-unused-vars
+    4:45   warning  'Bath' is defined but never used          @typescript-eslint/no-unused-vars
+    4:51   warning  'Maximize' is defined but never used      @typescript-eslint/no-unused-vars
+    5:20   warning  'Users' is defined but never used         @typescript-eslint/no-unused-vars
+    5:37   warning  'ArrowUpRight' is defined but never used  @typescript-eslint/no-unused-vars
+    5:51   warning  'BarChart3' is defined but never used     @typescript-eslint/no-unused-vars
+    5:62   warning  'Clock' is defined but never used         @typescript-eslint/no-unused-vars
+   20:90   error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   99:95   error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  127:64   error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  127:113  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  130:123  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  131:111  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\(marketing)\about\page.tsx
+  20:148  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Real estate\src\app\(marketing)\agents\[slug]\page.tsx
+  12:13   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  29:197  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+
+C:\Real estate\src\app\(marketing)\agents\page.tsx
+   5:22   warning  'Phone' is defined but never used                                @typescript-eslint/no-unused-vars
+  59:169  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  78:80   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  78:90   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Real estate\src\app\(marketing)\contact\page.tsx
+  3:10  warning  'Mail' is defined but never used   @typescript-eslint/no-unused-vars
+  3:31  warning  'Globe' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\app\(marketing)\insights\page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\app\(marketing)\partnerships\page.tsx
+  23:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Real estate\src\app\(marketing)\properties\[slug]\page.tsx
+  47:8   error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  74:12  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  87:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  92:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  93:16  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\(marketing)\properties\page.tsx
+  13:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  93:85  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Real estate\src\app\api\seed\route.ts
+  37:36  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  47:37  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  59:37  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  72:37  warning  'pErr' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\features\home\components\mockup-homepage.tsx
+  125:9  warning  'heroRef' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Real estate\src\features\properties\actions.ts
+  16:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  19:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  22:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 60 problems (33 errors, 27 warnings)
+

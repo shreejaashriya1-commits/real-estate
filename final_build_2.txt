@@ -1,0 +1,66 @@
+
+> haven-estate@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.20
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.2s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/32) ...
+   Generating static pages (8/32) 
+   Generating static pages (16/32) 
+   Generating static pages (24/32) 
+ ✓ Generating static pages (32/32)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                    52.1 kB         164 kB
+├ ○ /_not-found                            182 B         103 kB
+├ ○ /about                                 182 B         103 kB
+├ ○ /agents                                182 B         103 kB
+├ ƒ /agents/[slug]                         807 B         103 kB
+├ ƒ /api/auth/callback                     182 B         103 kB
+├ ƒ /api/count                             182 B         103 kB
+├ ƒ /api/health                            182 B         103 kB
+├ ƒ /api/seed                              182 B         103 kB
+├ ○ /careers                               822 B         107 kB
+├ ○ /contact                               182 B         103 kB
+├ ○ /dashboard                             182 B         103 kB
+├ ƒ /dashboard/admin                       182 B         103 kB
+├ ○ /dashboard/buyer                       822 B         107 kB
+├ ○ /dashboard/seller                      194 B         112 kB
+├ ○ /destinations                          194 B         112 kB
+├ ○ /favorites                             182 B         103 kB
+├ ○ /forgot-password                       143 B         215 kB
+├ ○ /inquiries                             182 B         103 kB
+├ ○ /list-property                         503 B         112 kB
+├ ○ /login                                 142 B         215 kB
+├ ○ /partnerships                          807 B         103 kB
+├ ○ /privacy                               182 B         103 kB
+├ ƒ /properties                            194 B         112 kB
+├ ƒ /properties/[slug]                   1.83 kB         175 kB
+├ ○ /register                              143 B         215 kB
+├ ○ /reset-password                        143 B         215 kB
+├ ○ /robots.txt                            182 B         103 kB
+├ ƒ /search                                194 B         112 kB
+├ ○ /settings                              182 B         103 kB
+├ ○ /sitemap.xml                           182 B         103 kB
+└ ○ /terms                                 182 B         103 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-d90f22433f14e976.js      46.2 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)             2 kB
+
+
+ƒ Middleware                             91.4 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,5 @@
+﻿src/app/(marketing)/agents/[slug]/page.tsx(1,45): error TS2305: Module '"lucide-react"' has no exported member 'Linkedin'.
+src/app/(marketing)/agents/[slug]/page.tsx(1,55): error TS2305: Module '"lucide-react"' has no exported member 'Instagram'.
+src/app/(marketing)/destinations/[slug]/page.tsx(22,51): error TS2551: Property 'destinations' does not exist on type '{ property: string[]; agent: string[]; destination: string; insight: string; hero: string; }'. Did you mean 'destination'?
+src/app/(marketing)/destinations/[slug]/page.tsx(22,104): error TS2551: Property 'destinations' does not exist on type '{ property: string[]; agent: string[]; destination: string; insight: string; hero: string; }'. Did you mean 'destination'?
+src/app/(marketing)/insights/page.tsx(5,24): error TS2304: Cannot find name 'Metadata'.
