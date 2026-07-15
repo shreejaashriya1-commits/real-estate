@@ -2,12 +2,16 @@ import { createClient } from "@/lib/supabase/client";
 import { type SupabaseClient } from "@supabase/supabase-js";
 import type { Property } from "./types";
 
-interface PropertyFilters {
+export interface PropertyFilters {
   isFeatured?: boolean;
   city?: string;
   type?: string;
   status?: string;
   limit?: number;
+  maxPrice?: number;
+  minBeds?: number;
+  minBaths?: number;
+  searchQuery?: string;
 }
 
 // Note: For SSR, you should pass a server Supabase client to this function, 
@@ -23,8 +27,20 @@ export async function getProperties(supabaseClient: SupabaseClient | null | unde
   }
   
   if (filters?.isFeatured !== undefined) query = query.eq('is_featured', filters.isFeatured);
-  if (filters?.city) query = query.ilike('city', `%${filters.city}%`);
-  if (filters?.type) query = query.eq('type', filters.type);
+  
+  if (filters?.city) {
+      if (filters.city !== 'any' && filters.city !== '') {
+          query = query.ilike('city', `%${filters.city}%`);
+      }
+  }
+  if (filters?.type && filters.type !== "all") query = query.eq('type', filters.type);
+  if (filters?.maxPrice && filters.maxPrice > 0) query = query.lte('price', filters.maxPrice);
+  if (filters?.minBeds && filters.minBeds > 0) query = query.gte('bedrooms', filters.minBeds);
+  if (filters?.minBaths && filters.minBaths > 0) query = query.gte('bathrooms', filters.minBaths);
+  if (filters?.searchQuery) {
+      query = query.or(`title.ilike.%${filters.searchQuery}%,city.ilike.%${filters.searchQuery}%,description.ilike.%${filters.searchQuery}%`);
+  }
+  
   if (filters?.limit) query = query.limit(filters.limit);
   
   const { data, error } = await query.order('created_at', { ascending: false });

@@ -3,13 +3,14 @@ import Image from "next/image";
 import { Building2, Key, Shield, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ListPropertyForm } from "./list-property-form";
 
 export default function ListPropertyPage() {
   return (
     <div className="bg-[#fffaf2] min-h-screen">
       {/* Hero Section */}
-      <div className="relative h-[60vh] w-full flex items-center justify-center -mt-[104px]">
-        <Image 
+      <div className="relative h-[60vh] w-full flex items-center justify-center -mt-[168px]">
+        <Image
           src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920"
           alt="Luxury waterfront home"
           fill
@@ -78,41 +79,7 @@ export default function ListPropertyPage() {
             <h3 className="text-2xl font-bold text-[#2c2a24] mb-6 font-heading">
               Request a Valuation
             </h3>
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-[#6b6658] uppercase tracking-wider">First Name</label>
-                  <Input placeholder="Jonathan" className="bg-[#fffaf2]/50 border-[#dcd4c1]" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-[#6b6658] uppercase tracking-wider">Last Name</label>
-                  <Input placeholder="Doe" className="bg-[#fffaf2]/50 border-[#dcd4c1]" />
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-[#6b6658] uppercase tracking-wider">Email Address</label>
-                <Input type="email" placeholder="contact@example.com" className="bg-[#fffaf2]/50 border-[#dcd4c1]" />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-[#6b6658] uppercase tracking-wider">Property Address</label>
-                <Input placeholder="Enter the full property address" className="bg-[#fffaf2]/50 border-[#dcd4c1]" />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-[#6b6658] uppercase tracking-wider">Property Details</label>
-                <textarea 
-                  rows={4}
-                  className="w-full rounded-md border border-[#dcd4c1] bg-[#fffaf2]/50 px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-[#818263]"
-                  placeholder="Tell us about the features that make your property unique"
-                ></textarea>
-              </div>
-
-              <Button className="w-full bg-[#2c2a24] hover:bg-[#818263] text-white transition-colors h-12 text-md font-semibold tracking-wide">
-                Submit Request
-              </Button>
-            </form>
+            <ListPropertyForm />
           </div>
         </div>
       </div>

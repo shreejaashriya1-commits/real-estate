@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Phone, MapPin, Clock, ChevronDown } from "lucide-react";
+import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -56,36 +57,7 @@ export default function ContactPage() {
              <h3 className="text-3xl font-heading font-semibold mb-2 text-[#2c2a24]">Direct Inquiry</h3>
              <p className="text-[#6b6658] mb-8">Please detail your requirements. A dedicated director will respond within two hours.</p>
              
-             <form className="space-y-6">
-               <div className="grid md:grid-cols-2 gap-6">
-                 <div>
-                   <label className="text-[10px] uppercase tracking-widest font-bold text-[#818263]">First Name</label>
-                   <input className="w-full mt-2 border-b border-[#dcd4c1] bg-transparent py-2 focus:outline-none focus:border-[#2c2a24] text-[#2c2a24]" />
-                 </div>
-                 <div>
-                   <label className="text-[10px] uppercase tracking-widest font-bold text-[#818263]">Last Name</label>
-                   <input className="w-full mt-2 border-b border-[#dcd4c1] bg-transparent py-2 focus:outline-none focus:border-[#2c2a24] text-[#2c2a24]" />
-                 </div>
-               </div>
-               <div>
-                 <label className="text-[10px] uppercase tracking-widest font-bold text-[#818263]">Email Address</label>
-                 <input type="email" className="w-full mt-2 border-b border-[#dcd4c1] bg-transparent py-2 focus:outline-none focus:border-[#2c2a24] text-[#2c2a24]" />
-               </div>
-               <div>
-                 <label className="text-[10px] uppercase tracking-widest font-bold text-[#818263]">Purpose of Inquiry</label>
-                 <select className="w-full mt-2 border-b border-[#dcd4c1] bg-transparent py-2 focus:outline-none focus:border-[#2c2a24] text-[#2c2a24]">
-                   <option>Acquiring a Property</option>
-                   <option>Listing a Property</option>
-                   <option>White Glove Concierge Request</option>
-                   <option>Press / Media</option>
-                 </select>
-               </div>
-               <div>
-                 <label className="text-[10px] uppercase tracking-widest font-bold text-[#818263]">Message Details</label>
-                 <textarea rows={4} className="w-full mt-2 border border-[#dcd4c1] bg-[#fffaf2] p-4 text-sm focus:outline-none focus:border-[#2c2a24] text-[#2c2a24] rounded-lg"></textarea>
-               </div>
-               <button type="button" className="w-full bg-[#2c2a24] text-white font-bold py-4 uppercase tracking-wider hover:bg-[#403d35] transition rounded-lg">Submit Request</button>
-             </form>
+             <ContactForm />
           </div>
           
           <div className="space-y-12 flex flex-col justify-center">

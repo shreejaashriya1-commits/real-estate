@@ -160,19 +160,20 @@ export function MockupHomePage({ fetchedProperties }: { fetchedProperties?: Prop
   }, []);
 
   return (
-    <div className="overflow-hidden bg-[#fffaf2] text-[#2c2a24] font-body selection:bg-[#818263] selection:text-white">
-      {/* 1. HERO SECTION WITH CINEMATIC VIDEO */}
+    <div className="overflow-hidden bg-[#fffaf2] text-[#2c2a24] font-body selection:bg-[#818263] selection:text-white -mt-[168px]">
+      {/* 1. HERO SECTION WITH CINEMATIC IMAGE */}
       <section className="hero-section relative flex min-h-screen items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 h-[130%] bg-black -top-[15%] pointer-events-none">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="hero-bg w-full h-full object-cover opacity-80"
-          >
-             <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fde663e2a9e6ac7acdd9ce86a32d18&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
-          </video>
+          <div className="hero-bg w-full h-full relative opacity-80">
+            <Image
+              src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&q=80&w=2560"
+              alt="Luxury Estate"
+              fill
+              className="object-cover"
+              priority
+              sizes="100vw"
+            />
+          </div>
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.35))] z-0" />
 
@@ -267,7 +268,7 @@ export function MockupHomePage({ fetchedProperties }: { fetchedProperties?: Prop
 
           <div className="grid gap-8 lg:grid-cols-3">
             {activeProperties.map((property) => (
-              <a href={`${routes.properties}/${property.slug || (property.title || '').toLowerCase().replace(/\s+/g, '-')}`} key={property.id || property.title} className="group overflow-hidden bg-white shadow-[0_12px_40px_rgba(129,130,99,0.06)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(129,130,99,0.12)] cursor-pointer flex flex-col border border-gray-100">
+              <Link href={`${routes.properties}/${property.slug || (property.title || '').toLowerCase().replace(/\s+/g, '-')}`} key={property.id || property.title} className="group overflow-hidden bg-white shadow-[0_12px_40px_rgba(129,130,99,0.06)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(129,130,99,0.12)] cursor-pointer flex flex-col border border-gray-100">
                 <div className="relative h-72 w-full overflow-hidden">
                   <div className="absolute top-4 right-4 z-10">
                     <button className="bg-white/90 backdrop-blur-md p-2 rounded-full text-[#2c2a24] hover:bg-[#818263] hover:text-white transition-colors" aria-label="Save property">
@@ -289,7 +290,7 @@ export function MockupHomePage({ fetchedProperties }: { fetchedProperties?: Prop
                     <div className="flex items-center gap-2"><Maximize className="size-4 text-[#818263]" /> {property.area_sqft || property.area} Sq Ft</div>
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

@@ -10,7 +10,15 @@ export default function PrivacyPage() {
         </section>
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold text-[#2c2a24]">Third-Party Sharing</h2>
-          <p>Your details are never syndicated. Pertinent data is shared exclusively with verified internal partners executing legal closures on your behalf.</p>
+          <p>Your details are never syndicated. Pertinent data is shared exclusively with verified internal partners executing legal closures on your behalf securely.</p>
+        </section>
+        <section className="space-y-4 pt-4">
+          <h2 className="text-2xl font-semibold text-[#2c2a24]">Digital Footprinting & Telemetry</h2>
+          <p>Interactions natively triggered within the Haven Estate SPA, inclusive of property favorite mappings, virtual tour completions, and agent direct messages, are tracked in our immutable Vercel Edge caches solely to streamline proprietary curation logic serving your user account.</p>
+        </section>
+        <section className="space-y-4 pt-4">
+          <h2 className="text-2xl font-semibold text-[#2c2a24]">Data Sovereignty & Deletion</h2>
+          <p>Under strict compliance with global jurisdictional parameters covering luxury estates, any active directory account can trigger an explicit &quot;Right to be Forgotten&quot; protocol from the admin dashboard which hard-purges all associative database metadata across our Supabase nodes instantly.</p>
         </section>
       </div>
     </div>

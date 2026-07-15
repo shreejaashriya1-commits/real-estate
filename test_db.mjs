@@ -1,10 +1,15 @@
 import { createClient } from "@supabase/supabase-js";
-const supabase = createClient("https://dicvudufenegbymhzaaw.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpY3Z1ZHVmZW5lZ2J5bWh6YWF3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4Mzc4MDU1MywiZXhwIjoyMDk5MzU2NTUzfQ.NP3JV9gURuN9oe6QPjxsRD5oyBNNIplqeiArjaZn8FY");
-async function run() {
-  const { data, error } = await supabase.from('properties').upsert([{ 
-    title: "Test", slug: "test", price: 100, status: "active", type: "house", city: "Test"
-  }], { onConflict: 'slug' }).select();
-  console.log("Error:", error);
+import dotenv from "dotenv";
+
+dotenv.config({ path: ".env.local" });
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+async function check() {
+  const { data, error } = await supabase.from('properties').select('id, title, status, deleted_at');
   console.log("Data:", data);
+  console.log("Error:", error);
 }
-run();
+check();

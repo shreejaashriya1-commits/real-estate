@@ -1,17 +1,32 @@
 import { MapPin, Phone, Mail, Award, Globe, Quote, Briefcase, ExternalLink, Users } from "lucide-react";
 import Image from "next/image";
-import agentsData from "@/data/agents.json";
+import { getAgentBySlug } from "@/features/agents/services";
+import { createClient } from "@/lib/supabase/server";
+import { type Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { routes } from "@/config/routes";
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const resolved = await params;
+  const supabase = await createClient();
+  const agent = await getAgentBySlug(supabase, resolved.slug);
+  
+  if (!agent) return { title: "Agent Not Found | Haven Estate" };
+  
+  return {
+    title: `${agent.name} - ${agent.position} | Haven Estate`,
+    description: agent.bio.substring(0, 160) + "...",
+  };
+}
+
 export default async function AgentDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
-  
-  const agent = agentsData.find((a: { name: string; image: string; position: string; experience: string; propertiesSold: number; sales: string; languages: string[]; bio: string; specialization: string; social_links: Record<string, string>; certifications: string[]; testimonials: Array<{ text: string; author: string }>; }) => a.name.toLowerCase().replace(/ /g, '-') === resolvedParams.slug);
+  const supabase = await createClient();
+  const agent = await getAgentBySlug(supabase, resolvedParams.slug);
 
   if (!agent) {
-     notFound();
+     return notFound();
   }
   
   return (

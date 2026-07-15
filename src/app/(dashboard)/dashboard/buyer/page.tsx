@@ -14,7 +14,7 @@ export default async function BuyerDashboardPage() {
   const supabase = await createClient();
   
   const { count: activeInquiries } = await supabase.from('leads').select('*', { count: 'exact', head: true }).eq('profile_id', profile?.id || '');
-  const { count: savedCount } = await supabase.from('saved_properties').select('*', { count: 'exact', head: true }).eq('user_id', profile?.id || '');
+  const { count: savedCount } = await supabase.from('favorites').select('*', { count: 'exact', head: true }).eq('user_id', profile?.id || '');
 
   // Live properties fetch
   const { data: dbProperties } = await supabase.from('properties').select('id, title, price, city, state, bedrooms, bathrooms, area_sqft, slug, property_images(storage_path)').limit(4);
@@ -22,9 +22,7 @@ export default async function BuyerDashboardPage() {
   const memberSince = profile?.created_at ? new Date(profile.created_at).getFullYear() : "2026";
   const avatarName = profile?.full_name ? profile.full_name.charAt(0) : "B";
 
-  const fallbackProperties = [
-    { id: 1, title: "The Sapphire Estate", price: "$14,500,000", loc: "Beverly Hills, CA", beds: 6, baths: 8, area: "12,500 sq ft", img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80", slug: "mock-slug" }
-  ];
+    // Emptied static fallbacks constraint
 
   const displayProperties = dbProperties && dbProperties.length > 0 
     ? dbProperties.map((p: { id: string; title: string; price: number; city: string; state: string; bedrooms: number; bathrooms: number; area_sqft: number; slug: string; property_images: { storage_path: string }[] }) => ({
@@ -35,10 +33,10 @@ export default async function BuyerDashboardPage() {
         beds: p.bedrooms,
         baths: p.bathrooms,
         area: `${p.area_sqft} sq ft`,
-        img: p.property_images?.[0]?.storage_path || fallbackProperties[0].img,
+        img: p.property_images?.[0]?.storage_path || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
         slug: p.slug
       }))
-    : fallbackProperties;
+    : [];
 
   return (
     <div className="bg-[#fffaf2] min-h-screen pb-12">
@@ -116,7 +114,7 @@ export default async function BuyerDashboardPage() {
                 </Link>
               </div>
               <div className="grid md:grid-cols-2 gap-6">
-                {displayProperties.map((prop) => (
+                {displayProperties.map((prop: any) => (
                   <div key={prop.id} className="group overflow-hidden rounded-2xl border border-[#dcd4c1] bg-white shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div className="relative h-48 w-full overflow-hidden">
                       <Image src={prop.img.startsWith('http') ? prop.img : `https://dicvudufenegbymhzaaw.supabase.co/storage/v1/object/public/properties/${prop.img}`} alt={prop.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
@@ -141,6 +139,11 @@ export default async function BuyerDashboardPage() {
                     </div>
                   </div>
                 ))}
+                {displayProperties.length === 0 && (
+                   <div className="col-span-2 text-center p-8 bg-white border border-dashed border-[#dcd4c1] rounded-2xl text-[#6b6658]">
+                      No properties found natively at this time.
+                   </div>
+                )}
               </div>
             </section>
           </div>

@@ -10,10 +10,17 @@ export const metadata: Metadata = {
   description: "Meet our luxury real estate advisors.",
 };
 
-import agentsData from "@/data/agents.json";
-const advisors = agentsData;
+import { getAgents } from "@/features/agents/services";
+import { createClient } from "@/lib/supabase/server";
 
-export default function AgentsPage() {
+export default async function AgentsPage() {
+  const supabase = await createClient();
+  let advisors: any[] = [];
+  try {
+     advisors = await getAgents(supabase);
+  } catch (e) {
+     console.error("Agents fetch error", e);
+  }
   return (
     <div className="bg-[#fffaf2] min-h-screen pt-32 pb-24">
       <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-12 space-y-16">
@@ -71,7 +78,7 @@ export default function AgentsPage() {
                   <Link href={`#`} className="py-2.5 inline-flex justify-center items-center gap-2 border border-[#dcd4c1] text-xs uppercase tracking-wider font-bold text-[#2c2a24] hover:bg-[#fffaf2] transition-colors rounded">
                     <Mail className="size-3.5" /> Inquire
                   </Link>
-                  <Link href={`${routes.agents}/${(adv.name || '').toLowerCase().replace(' ', '-')}`} className="py-2.5 inline-flex justify-center items-center gap-2 border border-[#2c2a24] bg-[#2c2a24] text-xs uppercase tracking-wider font-bold text-white hover:bg-[#403d35] transition-colors rounded">
+                  <Link href={`${routes.agents}/${(adv.name || '').toLowerCase().replace(/ /g, '-')}`} className="py-2.5 inline-flex justify-center items-center gap-2 border border-[#2c2a24] bg-[#2c2a24] text-xs uppercase tracking-wider font-bold text-white hover:bg-[#403d35] transition-colors rounded">
                     View Profile <ArrowRight className="size-3.5" />
                   </Link>
                 </div>

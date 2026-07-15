@@ -5,6 +5,17 @@ import { PropertyGrid } from "@/features/properties/components/property-grid";
 import { TrendingUp, Globe, Building2, Palmtree, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { FALLBACK_IMAGES } from "@/data/image-registry";
+import { type Metadata } from "next";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const resolved = await params;
+  const rawCity = resolved.slug.replace(/-/g, ' ');
+  const cityName = rawCity.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return {
+    title: `${cityName} Luxury Real Estate & Homes for Sale | Haven Estate`,
+    description: `Explore exclusive opportunities and ultra-prime living spaces in the heart of ${cityName}.`,
+  };
+}
 
 export default async function DestinationDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
