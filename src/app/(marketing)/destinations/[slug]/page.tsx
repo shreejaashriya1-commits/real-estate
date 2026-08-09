@@ -22,9 +22,14 @@ export default async function DestinationDetailPage({ params }: { params: Promis
   const rawCity = resolvedParams.slug.replace(/-/g, ' ');
   const cityName = rawCity.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   
-  const supabase = await createClient();
-  const allProperties = await getProperties(supabase).catch(() => []);
-  const cityProperties = allProperties.filter(p => p.city.toLowerCase() === rawCity.toLowerCase());
+  let cityProperties: any[] = [];
+  try {
+    const supabase = await createClient();
+    const allProperties = await getProperties(supabase);
+    cityProperties = allProperties.filter(p => p.city.toLowerCase() === rawCity.toLowerCase());
+  } catch (error) {
+    console.error("Data fetching error in destination page:", error);
+  }
 
   const heroImage = FALLBACK_IMAGES.destination;
 

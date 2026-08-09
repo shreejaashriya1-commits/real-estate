@@ -36,7 +36,7 @@ export function PropertyGrid({ properties }: { properties: Property[] }) {
   }, { scope: container, dependencies: [properties.length] });
 
   return (
-    <div ref={container} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
+    <div ref={container} className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
       {properties.map((p, i) => {
          // Create an asymmetrical editorial layout pattern for top rows
          const isFeatured = i === 0;
@@ -45,14 +45,14 @@ export function PropertyGrid({ properties }: { properties: Property[] }) {
          return (
            <Fragment key={p.id}>
              <div 
-               className={`editorial-card opacity-100 ${isFeatured ? 'md:col-span-2 lg:col-span-2' : ''}`}
+               className={`editorial-card opacity-100 inline-block w-full`}
              >
                <PropertyCard property={p} featured={isFeatured} tall={isTall} />
              </div>
              
              {/* Promotional Banner after the 6th property */}
              {i === 5 && (
-               <div className="col-span-1 md:col-span-2 lg:col-span-3 editorial-card opacity-100 my-8">
+               <div className="editorial-card opacity-100 my-8 inline-block w-full">
                   <div className="relative w-full h-[400px] rounded-3xl overflow-hidden group flex items-center justify-center text-center">
                     <Image 
                       src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80"

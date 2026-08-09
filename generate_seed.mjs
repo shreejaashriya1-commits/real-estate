@@ -16,16 +16,9 @@ const IMM_POOL = [
   "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1600585154526-990dced4ea0d?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1600607688969-a5bfcd64bd19?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1560185009-8dcb480e4cb4?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1580587771525-78b9dba3b46a?auto=format&fit=crop&q=80",
   "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1628169993213-91b36916fbcc?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1613490901594-55447a151b5c?auto=format&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1600585154526-990dced4e59f?auto=format&fit=crop&q=80"
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80"
 ];
 
 const PROPERTY_TYPES = ['house', 'apartment', 'condo', 'townhouse', 'villa', 'penthouse', 'estate'];

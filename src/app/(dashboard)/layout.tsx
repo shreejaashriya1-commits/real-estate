@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
+import { PortalHeader } from "@/components/layout/portal-header";
 
 type DashboardLayoutProps = {
   children: React.ReactNode;
@@ -7,10 +7,10 @@ type DashboardLayoutProps = {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <div className="flex min-h-screen">
-      <DashboardSidebar />
-      <main id="main-content" className="flex-1 bg-background p-6 md:p-10">
-        <Suspense fallback={<div className="flex h-full items-center justify-center p-8"><p className="text-muted-foreground animate-pulse">Loading dashboard...</p></div>}>
+    <div className="flex flex-col min-h-screen bg-[#0a0a0a]">
+      <PortalHeader />
+      <main id="main-content" className="flex-1 w-full">
+        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#0a0a0a]"><p className="text-[#a39c89] text-xs font-bold uppercase tracking-widest animate-pulse">Loading portal...</p></div>}>
           {children}
         </Suspense>
       </main>

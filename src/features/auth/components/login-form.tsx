@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function LoginForm() {
+export function LoginForm({ redirectUrl }: { redirectUrl?: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -33,7 +33,7 @@ export function LoginForm() {
     setError(null);
     try {
       await authService.signIn(data);
-      router.push(routes.dashboard || "/dashboard");
+      router.push(redirectUrl || routes.dashboard || "/dashboard");
       router.refresh();
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);

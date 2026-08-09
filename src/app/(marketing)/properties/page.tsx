@@ -56,13 +56,11 @@ export default async function PropertiesPage({
   };
 
 
-  const supabase = await createClient();
-
-
+  let supabase;
   let properties: any[] = [];
 
-
   try {
+    supabase = await createClient();
 
     properties = await getProperties(
       supabase,
@@ -110,7 +108,13 @@ export default async function PropertiesPage({
 
 
 
-        <Suspense fallback={<div className="h-64 flex items-center justify-center text-white/50">Loading properties...</div>}>
+        <Suspense fallback={
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 mt-12">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className={`inline-block w-full bg-white/5 animate-pulse rounded-3xl border border-white/10 ${i % 3 === 0 ? 'h-[500px]' : i % 2 === 0 ? 'h-[350px]' : 'h-[450px]'}`} />
+            ))}
+          </div>
+        }>
           <ClientPropertyExplorer
             initialProperties={properties}
           />

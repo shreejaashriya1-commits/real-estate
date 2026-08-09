@@ -8,7 +8,7 @@ import { getImageUrl } from "../services";
 import { routes } from "@/config/routes";
 import { createClient } from "@/lib/supabase/client";
 import { toggleFavorite } from "../actions";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { getRegistryImage, shimmerObj, toBase64 } from "../../../data/image-registry";
 import { Scale } from "lucide-react";
 import { useCompare } from "@/hooks/use-compare";
@@ -47,10 +47,21 @@ export function PropertyCard({ property, featured = false, tall = false }: Prope
   if (property.property_images && property.property_images.length > 0) {
     const cover = property.property_images.find(img => img.is_cover) || property.property_images[0];
     if (cover && cover.storage_path) {
-      const supabase = createClient();
-      imageSource = getImageUrl(supabase, cover.storage_path);
+      try {
+        const supabase = createClient();
+        imageSource = getImageUrl(supabase, cover.storage_path);
+      } catch (err) {
+        console.error("Failed to initialize Supabase client for image:", err);
+      }
     }
   }
+
+  const [imgSrc, setImgSrc] = useState(imageSource);
+
+  // If the property changes, reset image source
+  useEffect(() => {
+    setImgSrc(imageSource);
+  }, [imageSource]);
 
   // Parse rich metadata for dynamic offer prices and badges
   let offerPrice: number | null = null;
@@ -96,17 +107,20 @@ export function PropertyCard({ property, featured = false, tall = false }: Prope
       {/* Background Media */}
       <div className={`relative w-full ${heightClass} overflow-hidden`}>
         <Image 
-          src={imageSource} 
+          src={imgSrc} 
           alt={property.title} 
           fill 
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           placeholder="blur"
           blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmerObj(700, 475))}`}
-          className="object-cover transition-all duration-1000 group-hover:scale-110 group-hover:opacity-80" 
+          className="object-cover transition-all duration-1000 group-hover:scale-110" 
+          onError={() => {
+            if (imgSrc !== fallbackImage) setImgSrc(fallbackImage);
+          }}
         />
         {/* Dynamic Gradients for absolute legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-black/20 transition-opacity duration-500 group-hover:from-black/100"></div>
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2c2a24]/90 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/20 transition-all duration-500 group-hover:bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent transition-opacity duration-500"></div>
       </div>
       
       {/* Top Absolute UI */}
@@ -176,10 +190,12 @@ export function PropertyCard({ property, featured = false, tall = false }: Prope
               </div>
            </div>
 
-           {/* View Details CTA - Absolute positioned overlay that slides in on hover */}
-           <div className="absolute right-0 bottom-0 bg-[#fffaf2] text-[#2c2a24] px-6 py-3 rounded-full flex items-center gap-2 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out shadow-xl">
-               <span className="text-xs font-bold uppercase tracking-widest">View Details</span>
-               <Maximize2 size={14} />
+           {/* View Details CTA - Glass Overlay */}
+           <div className="absolute inset-0 flex items-center justify-center translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out z-30 pointer-events-none pb-12">
+               <span className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full flex items-center gap-2 shadow-2xl">
+                 <span className="text-xs font-bold uppercase tracking-widest">View Dossier</span>
+                 <Maximize2 size={14} />
+               </span>
            </div>
         </div>
       </div>

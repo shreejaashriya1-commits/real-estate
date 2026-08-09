@@ -33,10 +33,9 @@ export async function generateMetadata({ params }: PropertyDetailPageProps): Pro
 
 export default async function PropertyDetailPage({ params }: PropertyDetailPageProps) {
   const { slug } = await params;
-  const supabase = await createClient();
-
   let property;
   try {
+    const supabase = await createClient();
     property = await getPropertyBySlug(supabase, decodeURIComponent(slug));
   } catch {
     notFound();
